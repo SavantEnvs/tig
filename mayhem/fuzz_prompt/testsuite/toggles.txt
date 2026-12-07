@@ -1,0 +1,14 @@
+:toggle file-args
+:toggle line-number
+:toggle wrap-lines
+:toggle diff-context +3
+:toggle tab-size
+:set tab-size = 12
+:toggle commit-title-overflow
+:toggle date
+:toggle author
+:toggle id
+:toggle line-graphics
+:goto 5
+:/tabs
+:?Sample

@@ -1,0 +1,1 @@
+Fail fast on macOS CI setup errors (#1460)

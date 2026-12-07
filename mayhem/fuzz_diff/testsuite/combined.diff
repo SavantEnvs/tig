@@ -1,0 +1,152 @@
+commit 4ef6807787c7c25bc5044948e59f406a049c6c01
+Merge: 13f463b3 8b4be8d8
+Author: Thomas Koutcher <thomas.koutcher@online.fr>
+Date:   Sat Oct 28 13:06:28 2023 +0200
+
+    Fix display non-ascii character (#1299)
+    
+    [tk: added missing occurences and fixed behaviour on macOS]
+
+diff --combined include/tig/string.h
+index d12e22c3,d12e22c3..2ac1a95e
+--- a/include/tig/string.h
++++ b/include/tig/string.h
+@@@ -15,12 -15,12 +15,21 @@@
+  #define TIG_STRING_H
+  
+  #include "tig/tig.h"
+--#include "tig/string.h"
+  
+  /*
+   * Strings.
+   */
+  
+++#if defined(__APPLE__)
+++/* See COMPATIBILITY in isspace(3). */
+++#define isalnum(c) iswalnum(btowc(c))
+++#define iscntrl(c) iswcntrl(btowc(c))
+++#define isdigit(c) iswdigit(btowc(c))
+++#define ispunct(c) iswpunct(btowc(c))
+++#define isspace(c) iswspace(btowc(c))
+++#define isxdigit(c) iswxdigit(btowc(c))
+++#endif
+++
+  #define prefixcmp(str1, str2) \
+  	strncmp(str1, str2, STRING_SIZE(str2))
+  
+diff --combined include/tig/tig.h
+index 2b0bc53d,2b0bc53d..278726ef
+--- a/include/tig/tig.h
++++ b/include/tig/tig.h
+@@@ -67,6 -67,6 +67,10 @@@
+  #include <libgen.h>
+  #include <termios.h>
+  
+++#if defined(__APPLE__)
+++#include <wchar.h>
+++#endif
+++
+  #if defined HAVE_PCRE2
+  #include <pcre2posix.h>
+  #elif defined HAVE_PCRE
+diff --combined src/argv.c
+index 032b0705,032b0705..80f4d6f4
+--- a/src/argv.c
++++ b/src/argv.c
+@@@ -129,7 -129,7 +129,7 @@@ parse_arg(char **cmd, bool remove_quote
+  				break;
+  		}
+  
+--		if (!quote && isspace(c))
+++		if (!quote && isspace((unsigned char)c))
+  			break;
+  
+  		*next++ = *pos;
+@@@ -315,7 -315,7 +315,7 @@@ format_expand_arg(struct format_contex
+  		if (end && msglen > 0 && string_format(msgbuf, "%.*s", msglen, msgstart)) {
+  			const char *msg = msgbuf;
+  
+--			while (isspace(*msg))
+++			while (isspace((unsigned char)*msg))
+  				msg++;
+  			if (*msg)
+  				prompt = msg;
+diff --combined src/main.c
+index d9b5f61d,d9b5f61d..3ac88c6f
+--- a/src/main.c
++++ b/src/main.c
+@@@ -444,7 -444,7 +444,7 @@@ main_read(struct view *view, struct buf
+  		state->in_header = true;
+  		line += STRING_SIZE("commit ");
+  		is_boundary = *line == '-';
+--		while (*line && !isalnum(*line))
+++		while (*line && !isalnum((unsigned char)*line))
+  			line++;
+  
+  		main_flush_commit(view, commit);
+@@@ -524,7 -524,7 +524,7 @@@
+  		line += 4;
+  		/* Well, if the title starts with a whitespace character,
+  		 * try to be forgiving.  Otherwise we end up with no title. */
+--		while (isspace(*line))
+++		while (isspace((unsigned char)*line))
+  			line++;
+  		if (*line == '\0')
+  			break;
+diff --combined src/options.c
+index 4e0d26f4,4e0d26f4..56cbe502
+--- a/src/options.c
++++ b/src/options.c
+@@@ -319,7 -319,7 +319,7 @@@ parse_step(double *opt, const char *arg
+  {
+  	int value = atoi(arg);
+  
+--	if (!value && !isdigit(*arg))
+++	if (!value && !isdigit((unsigned char)*arg))
+  		return error("Invalid double or percentage");
+  
+  	*opt = value;
+diff --combined src/pager.c
+index 0f81e110,0f81e110..e15530f7
+--- a/src/pager.c
++++ b/src/pager.c
+@@@ -126,7 -126,7 +126,7 @@@ pager_common_read(struct view *view, co
+  
+  	if (line->type == LINE_COMMIT && view_has_flags(view, VIEW_ADD_PAGER_REFS)) {
+  		data += STRING_SIZE("commit ");
+--		while (*data && !isalnum(*data))
+++		while (*data && !isalnum((unsigned char)*data))
+  			data++;
+  		add_pager_refs(view, data);
+  	}
+diff --combined src/parse.c
+index 1d91cda0,1d91cda0..983afdb8
+--- a/src/parse.c
++++ b/src/parse.c
+@@@ -23,7 -23,7 +23,7 @@@ parse_size(const char *text
+  	while (*text == ' ')
+  		text++;
+  
+--	while (isdigit(*text))
+++	while (isdigit((unsigned char)*text))
+  		size = (size * 10) + (*text++ - '0');
+  
+  	return size;
+@@@ -98,7 -98,7 +98,7 @@@ parse_number(const char **posref, size_
+  
+  	*posref = NULL;
+  	pos = strchr(pos + 1, ' ');
+--	if (!pos || !isdigit(pos[1]))
+++	if (!pos || !isdigit((unsigned char)pos[1]))
+  		return false;
+  	*number = atoi(pos + 1);
+  
+@@@ -197,7 -197,7 +197,7 @@@ parse_ulong(const char **pos_ptr, unsig
+  	if (end == start)
+  		return false;
+  
+--	while (isspace(*end))
+++	while (isspace((unsigned char)*end))
+  		end++;
+  	*pos_ptr = end;
+  	return true;
