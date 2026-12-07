@@ -1,0 +1,7 @@
+:echo %(cmdlineargs) %(fileargs) %(revargs)
+:echo %(head) %(commit) %(blob) %(branch) %(directory) %(file) %(ref) %(lineno) %(text) %(repo:head) %(prompt)
+:echo %(stash) %(remote) %(tag) %(refname) %(file_old) %(lineno_old) %(repo:cdup) %(repo:prefix)
+:set main-view = id:yes,color date:relative-compact author:email-user commit-title:yes,graph=v1,refs,overflow=50
+:set diff-options = --stat
+:toggle file-args
+:echo %(fileargs)

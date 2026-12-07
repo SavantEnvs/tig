@@ -1,0 +1,11 @@
+project: savantenvs/tig
+target: fuzz_prompt
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_prompt/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_prompt
+    libfuzzer: true
+    timeout: 10

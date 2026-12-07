@@ -1,0 +1,44 @@
+commit 38b53b68917244007a1cdcb83c87fe70f0191c63
+Author: hufei.005 <hufei.005@bytedance.com>
+Date:   Thu May 21 11:45:46 2026 +0800
+
+    Fix slow tig status when given a subdirectory path (#1424)
+    
+    [tk: added toggling of file-filter in the status view and minor edits]
+---
+ src/log.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/log.c b/src/log.c
+index a0423fdd..a7f57f23 100644
+--- a/src/log.c
++++ b/src/log.c
+@@ -158,7 +158,7 @@ log_read(struct view *view, struct buffer *buf, bool force_stop)
+ static struct view_ops log_ops = {
+ 	"line",
+ 	argv_env.head,
+-	VIEW_ADD_PAGER_REFS | VIEW_OPEN_DIFF | VIEW_SEND_CHILD_ENTER | VIEW_LOG_LIKE | VIEW_REFRESH | VIEW_FLEX_WIDTH,
++	VIEW_ADD_PAGER_REFS | VIEW_OPEN_DIFF | VIEW_SEND_CHILD_ENTER | VIEW_FILE_FILTER | VIEW_REV_FILTER | VIEW_LOG_LIKE | VIEW_REFRESH | VIEW_FLEX_WIDTH,
+ 	sizeof(struct log_state),
+ 	log_open,
+ 	log_read,
+
+commit 494a4085045ad8840d3e9ffe083721848d9ca86a
+Author: Thomas Koutcher <thomas.koutcher@online.fr>
+Date:   Fri Jan 2 15:14:03 2026 +0100
+
+    Bump copyright year to 2026
+---
+ src/log.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/log.c b/src/log.c
+index 65375621..a0423fdd 100644
+--- a/src/log.c
++++ b/src/log.c
+@@ -1,4 +1,4 @@
+-/* Copyright (c) 2006-2025 Jonas Fonseca <jonas.fonseca@gmail.com>
++/* Copyright (c) 2006-2026 Jonas Fonseca <jonas.fonseca@gmail.com>
+  *
+  * This program is free software; you can redistribute it and/or
+  * modify it under the terms of the GNU General Public License as

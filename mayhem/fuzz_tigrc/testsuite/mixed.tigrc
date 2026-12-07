@@ -1,0 +1,9 @@
+set tab-size = 12
+set main-view = line-number:yes,interval=5 id:yes date:relative author:abbreviated commit-title:yes,graph,refs
+set diff-highlight = no
+bind generic <C-x> :toggle file-args
+bind main G :echo %(cmdlineargs) %(file) %(head)
+color diff-stat 95 default bold
+color "Reported-by:" green default
+source /nonexistent
+set line-graphics = utf-8

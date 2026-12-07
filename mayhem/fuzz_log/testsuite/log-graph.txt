@@ -1,0 +1,45 @@
+* commit d0e095978f15f90f273cb3dc7c496d65d290afe6
+| Author: Zhizhen He <hezhizhen.yi@gmail.com>
+| Date:   Wed Nov 11 20:36:48 2026 +0800
+| 
+|     Fail fast on macOS CI setup errors (#1460)
+| 
+|  .github/workflows/macos.yml | 1 +
+|  1 file changed, 1 insertion(+)
+| 
+* commit 5273169c78a49fd15bd20e442c99a60ce0058ca3
+| Author: Zhizhen He <hezhizhen.yi@gmail.com>
+| Date:   Wed Nov 11 20:35:55 2026 +0800
+| 
+|     Fix previous merge navigation at the first line (#1458)
+|     
+|     With wrap-search disabled, the reverse scan excludes index zero and
+|     misses a merge at the top of the main view. Include that boundary and
+|     add coverage for merge navigation with and without wrapping.
+| 
+|  src/search.c                    |  2 +-
+|  test/main/merge-navigation-test | 60 +++++++++++++++++++++++++++++++++++++++
+|  2 files changed, 61 insertions(+), 1 deletion(-)
+| 
+* commit 5a8fd507cd7e866833fa029fa7c7c098736a72c2
+| Author: Beat Bolli <dev@drbeat.li>
+| Date:   Mon Oct 12 23:14:11 2026 +0200
+| 
+|     add highlighting for the "Fixes:" and "Link:" trailers
+|     
+|     These trailers are common on e.g. the Linux kernel mailing list.
+|     
+|     Signed-off-by: Beat Bolli <dev@drbeat.li>
+| 
+|  tigrc | 2 ++
+|  1 file changed, 2 insertions(+)
+| 
+* commit 7df68c1b5df1aa0e2a29b22f1427c15358917df4
+| Author: Zhizhen He <hezhizhen.yi@gmail.com>
+| Date:   Wed Oct 14 00:50:06 2026 +0800
+| 
+|     Fix tab expansion for tab sizes greater than eight (#1457)
+| 
+|  src/string.c             |  2 +-
+|  test/tigrc/tab-size-test | 47 ++++++++++++++++++++++++++++++++++++++++++++++
+|  2 files changed, 48 insertions(+), 1 deletion(-)

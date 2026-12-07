@@ -1,0 +1,134 @@
+commit d0e095978f15f90f273cb3dc7c496d65d290afe6 5273169c78a49fd15bd20e442c99a60ce0058ca3
+tree 7164e46b8dcecb7b9e1185a8c60d75392318bad8
+parent 5273169c78a49fd15bd20e442c99a60ce0058ca3
+author Zhizhen He <hezhizhen.yi@gmail.com> 1794400608 +0800
+committer GitHub <noreply@github.com> 1794400608 +0100
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ wsFcBAABCAAQBQJq9GFgCRC1aQ7uu5UhlAAALHMQAAm791BZBadIevGPIBM2ebqV
+ hftM1KWHqD4PIr75AcAl6jJTCvkcZll+qbbMVeX7leZIYLfAHWOVzcFg9NBU6pnF
+ FvzFV2LKXrhH2/aAKTqq8WixN+IrxNxwhvL6Zp7rezO4RQ/cP4UAURRElDuwx+qP
+ PPQ2vuthsq6Y/RI1Pw34od2iqFnNe4o8q9qWDZRAROOp5cGu3WTvZFWx2FPy3vND
+ S2zEWWC2zdHtPv9diBaos89kEZzNgKWleFyuoOCYLcVVwg27X/YKA1a8JikbJ4NR
+ 8DkNAYLT2NMrBdVT+4eNBx75Y6B92gGAKOT8XCUEBGgOZqMyl35WXlBqfF/eO9uH
+ nCWZnJ0svau6G6EcbMlOGerQ0UZucAfvYpITtyHMcayK5NKGNX2nTu09M7PdB2eW
+ KlxPZfoptkD/vl2rl+GR9l8hLBll1xiCxyjPTUmaHeIbhVCKqCLi/5N/pS/Qgmqh
+ E1vXJs+qCLWShmtaTLt9WoPd2SaUXcx9oLK6mBXeFe/zsT1PLASO8PwNZRgqPeu6
+ 6Jn0vMqztLr2F5/MbXlkfsBwjA40soFmM26b3Db3deDsnYI1fZh47iXujuNa3G8S
+ qcSAWyieEEVfsIFQgvyfny4DicFf+z4sEo3YvGYF/rtyKACs0KYIwEdot5RKXOEK
+ VNj1tpTv7lCXNMjXV6En
+ =h+n9
+ -----END PGP SIGNATURE-----
+ 
+
+    Fail fast on macOS CI setup errors (#1460)
+
+commit 5273169c78a49fd15bd20e442c99a60ce0058ca3 5a8fd507cd7e866833fa029fa7c7c098736a72c2
+tree dbf3c92f73d3e5a941f31b1074cbd51ce55c66c6
+parent 5a8fd507cd7e866833fa029fa7c7c098736a72c2
+author Zhizhen He <hezhizhen.yi@gmail.com> 1794400555 +0800
+committer GitHub <noreply@github.com> 1794400555 +0100
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ wsFcBAABCAAQBQJq9GErCRC1aQ7uu5UhlAAADD8QAA4VbTDjrcOvUIC8nMwrJGTY
+ mwXMIU/mx1Z5HRGe2G7hWYIShc3SFyucQ2d39S+opek+mOMHo7lJ8y1HU/omzxv0
+ Gic5cquZnmYmKA2J1VxRlVFqLVKUDHAUvTi/nasnbE0g+Cxn0mfxuo0414VolOJ5
+ hturQ1/5ukIcG4cOP0fH0DUtzQRbJvfLGnjlVNCJL3DWgmgfqPfEoqIM3gTR6IZy
+ iSAlBjjndY7MoaL/ds5Y3P9T7c3a+X/san4eT8TLgYQPhkr5vmfbLlTR3gxZJt1N
+ fuueEF/P/JDNsIZm+dsdkbL1bXZZWpfz+jDkX2f5c9kkhQzX7/xDdDrprmPZsblY
+ rqUzTA9cFLKulMLZIg40EoiUCQTdVxuOZSy5XyrfbvPeo7DHA/74p2wYnHctgzsF
+ Rq5bfagTKHX30bwZpMR6Wb8OP2VgDMat34TFq42hpc0NAXlXUk3g/IqKtcyB75cn
+ d0KaVbtL1KPuUNznHW6OUfK3Xgkl0nIg7PMLHaBLSlw4uVrQdqT1p7W0BtKK8Vsk
+ bGxvE3bOoDwKrWUI7F8IjFfKmitVIAYCICPBMX1Rxn7Jd6Q1IL83br7fCwaPrZJ7
+ BMWqHkuXo4bOyXOwHy30r/orvy2P/mk7FVMoW7rVbQz8TgBKdjtcYzuJEhF5q0Cf
+ HtDhUE05QgrhJNZ6Ksjz
+ =qer2
+ -----END PGP SIGNATURE-----
+ 
+
+    Fix previous merge navigation at the first line (#1458)
+    
+    With wrap-search disabled, the reverse scan excludes index zero and
+    misses a merge at the top of the main view. Include that boundary and
+    add coverage for merge navigation with and without wrapping.
+
+commit 5a8fd507cd7e866833fa029fa7c7c098736a72c2 7df68c1b5df1aa0e2a29b22f1427c15358917df4
+tree abe23a0e138d98f06b13c73a2d1d15c10178c0ea
+parent 7df68c1b5df1aa0e2a29b22f1427c15358917df4
+author Beat Bolli <dev@drbeat.li> 1791839651 +0200
+committer Thomas Koutcher <thomas.koutcher@online.fr> 1791910559 +0200
+
+    add highlighting for the "Fixes:" and "Link:" trailers
+    
+    These trailers are common on e.g. the Linux kernel mailing list.
+    
+    Signed-off-by: Beat Bolli <dev@drbeat.li>
+
+commit 7df68c1b5df1aa0e2a29b22f1427c15358917df4 1700e4860d7f669ba71e88d9bace430e56cd7ebf
+tree d9841711e876b17244bba2f36af4c65632de0281
+parent 1700e4860d7f669ba71e88d9bace430e56cd7ebf
+author Zhizhen He <hezhizhen.yi@gmail.com> 1791910206 +0800
+committer GitHub <noreply@github.com> 1791910206 +0200
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ wsFcBAABCAAQBQJqzmE+CRC1aQ7uu5UhlAAAsqAQAALWHCE9AcPIH5asdWGMF7Y0
+ 12eDAEksZwFCGvj7DeyINh3lbilNEVHX9i5iiCTlxZ55yN23+mCAz5ufEssX2P+t
+ ErEzIy/qDYQeE9kXt4kezhi2tjtIUY7d2QUP+SjtFlE7l5vcFkb80jUamajfrKYH
+ HLBRzOHRdBP4yDtMWyUsD1XdrJD4z+t4uUh/JePJKdBT5J/D4PTlvRtcPSrrX0uY
+ sa0hTGoXTI2ZyMK6apNlVZ0uDfbvPNeVi9pP9wEGeyf55+/dhKellHim2lFjv9I3
+ 5PrD0AAovItw5jaQvTMmHp1/R9XVznOanDn61gu6Yig2aOzvpFcIWU6Wve2qtxJn
+ vkvPEMYDd6PdGsH0TrD1qTJ9Tjvh1/00FhziZtoRM7TAsyvKFmw4bIRrxoqLGttG
+ L3dQgxUf0UwP/21tyi3T/dvPoZJPsryQzslL5EdzN3Px7kiiv58IGaCO2Lm9rb5Y
+ VpNc46Mq3/R1XgiO+Lh1XcyT+Y2JZvDk6/GNvv7QusHWqQuXurGTXo2AHtIRvuw9
+ NXak0UddE+TEH2kAdjgTyROmVj+PLH/aa5ka1D6w5Qqhvl2QudMG69SU7s+UiBZF
+ wOyxbcZzgGBHcAT4H0BlUe/0D6tS81je0XTAJpw9YXLOvHIcn0OMUYX4Tf+hQnz0
+ n7VnvLs+7tlSftlT+xD0
+ =zU/r
+ -----END PGP SIGNATURE-----
+ 
+
+    Fix tab expansion for tab sizes greater than eight (#1457)
+
+commit 1700e4860d7f669ba71e88d9bace430e56cd7ebf 0749daf76a76c9beac98950cd5a3c0b00ac1946b
+tree e462189177880b1a35b2dd1d1f616a08e8bd5bef
+parent 0749daf76a76c9beac98950cd5a3c0b00ac1946b
+author Thomas Koutcher <thomas.koutcher@online.fr> 1790101292 +0200
+committer Thomas Koutcher <thomas.koutcher@online.fr> 1791479194 +0200
+
+    Handle `--not` in revisions specifiers
+    
+    This allows to use `tig --branches --not --remotes` to display unpushed
+    commits.
+
+commit - 0749daf76a76c9beac98950cd5a3c0b00ac1946b 32b66234f243e90eace96cbf7e9288a62a84cb96
+tree f5816e9f520f9d6c2d9c70d96a23dcb3d6f530c1
+parent 32b66234f243e90eace96cbf7e9288a62a84cb96
+author vulragrag-star <vulragrag@gmail.com> 1791478944 +0800
+committer GitHub <noreply@github.com> 1791478944 +0200
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ wsFcBAABCAAQBQJqx8ygCRC1aQ7uu5UhlAAAwIQQAGwBRnQL7PSQdB7plvo3DDDu
+ mFGl2itQhR/+QDdjKZBOoZ6t+T5O5CjwP+kms0dzEpD1A4vF+9dHDAXZkkMnomUb
+ ZGErBt6THgzPAIKBX2X4Y2jquaHxKrqlyVGdIqhudSp7YeKC1lHGbRx1TInEqdwd
+ VXKZ/dmPvFy2IbZW9CNImu/NLYOQAkcH4RuHXuMWAIpws3WEZwWJf7r+2b2QDSsD
+ cQ6dtdFTE+FrfoTndiko1dU91HpsAmcNtippj4B3Y8fnhBQHdItu0DWifRWHV4M5
+ +AsrX1uyan6WDQdnLx0Uy9cwzuojlIxaguHRCN5hS8MCH0nsnI7dMfTwnJ9OcE4z
+ Glpd+B1WDNifs0QIsDxywCGNAV6QlJCq3mck0HriCdilnd9cBM010OkO4ZGGqzDC
+ 2OQQjTOUz8/5yfF2juTiyFDQuu9Ijyu1jeLoL/zg5KyoWWyfeNpUuMjMNTzGX7up
+ MBYTrVrJYewijb66O7kwcOEGbEszNs+deh7FNbuxXZOqap/BygxAFMYUdv24ZZFm
+ WmSDQvbCkIFY+cMiVrCzDsi9d89UY1fPeD++TDCh76P9EMHNjzI+c+OZRDSH3/ls
+ GYil2prHXVSxa18UuEm8eiQMwBS+a3TOXSv+1pHXfCuo7w5PdSbJ4FjlXVXlcU0N
+ VuuhgJja09/QcX/hDJGX
+ =nIlv
+ -----END PGP SIGNATURE-----
+ 
+
+    Preserve empty quoted arguments in bind commands (#1452)
+    
+    argv formatting omitted originally empty argv elements after
+    %(var) expansion handling, so bind lines like
+    
+      bind main 1 >cmd --status '' ''
+    
+    dropped the empty parameters (issue #1410). Keep empty source
+    argv elements while still omitting empty %(var) expansions.
